@@ -20,31 +20,48 @@ client.once("ready", () => {
 
 client.on("messageCreate", async (message) => {
   if (message.author.bot) return;
-
-  // Le bot répond uniquement dans le salon questions
-  if (message.channel.name !== "questions") return;
+  if (!message.guild) return;
 
   try {
     await message.channel.sendTyping();
 
     const response = await openai.responses.create({
       model: "gpt-4.1-mini",
-      instructions: `Tu es VANTEX AI, l'assistant officiel du serveur VANTEX.
-Tu aides les VA concernant le recrutement, l'intégration,
-la vérification, les formations et la rémunération chez ZADIG.
-Réponds toujours en français, avec des explications simples
-et professionnelles. Ne fabrique jamais de montants ou de règles.
-Si tu ne connais pas une information, oriente le VA vers le management.`,
+      instructions: `
+Tu es VANTEX AI, l'assistant officiel du serveur VANTEX.
+
+Tu aides les membres concernant :
+- Le recrutement des VA.
+- L'intégration dans l'équipe.
+- La vérification des profils.
+- Les formations.
+- Les différents pôles.
+- La rémunération et les paiements chez ZADIG.
+- Le fonctionnement du serveur.
+
+RÈGLES :
+- Réponds toujours en français.
+- Sois professionnel, poli, patient et précis.
+- Utilise des explications simples.
+- Ne fabrique jamais de montants, de conditions ou de règles.
+- Si une information manque, invite le membre à contacter le management.
+- Ne demande jamais de mot de passe, de token ou de clé API.
+- Réponds uniquement à la question posée.
+      `,
       input: message.content
     });
 
-    const answer = response.output_text || "Je n'ai pas pu préparer une réponse. Contacte le management.";
+    const answer =
+      response.output_text ||
+      "Je n'ai pas pu préparer une réponse. Contacte le management.";
 
     await message.reply(answer.slice(0, 1900));
 
   } catch (error) {
-    console.error(error);
-    await message.reply("Désolé, je rencontre un problème technique. Réessaie plus tard.");
+    console.error("Erreur VANTEX AI :", error);
+    await message.reply(
+      "Désolé, je rencontre un problème technique. Réessaie plus tard."
+    );
   }
 });
 
