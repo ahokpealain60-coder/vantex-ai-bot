@@ -60,7 +60,7 @@ RÈGLES :
   } catch (error) {
     console.error("Erreur VANTEX AI :", error);
     await message.reply(
-      "Désolé, je rencontre un problème technique. Réessaie plus tard."
+      "Bienvenue, bientôt je serai opérationnel pour tes préoccupations,le manager s'en charge du reste merci."
     );
   }
 });
